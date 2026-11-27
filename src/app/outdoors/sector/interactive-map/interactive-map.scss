@@ -1,0 +1,16 @@
+:host {
+  display: block;
+}
+
+.container {
+  width: 100%;
+  display: flex;
+}
+
+.legend-list {
+  flex: 1;
+}
+
+.interactive-map-view {
+  flex: 3;
+}
