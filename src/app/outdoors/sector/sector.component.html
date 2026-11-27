@@ -5,7 +5,7 @@
   [description]="sector.description ?? undefined">
   @if (blocs.length > 0) {
     <section class="sectors" aria-labelledby="sectors-heading">
-      <h2 id="sectors-heading">Sectors</h2>
+      <h2 id="sectors-heading">Blocs</h2>
       <div class="sector-list">
         @for (bloc of blocs; track bloc.id) {
           @let backgroundImage = bloc.previewImageUri ? `url(${bloc.previewImageUri})` : `url(/tiles/flowers.png)`;
