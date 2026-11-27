@@ -7,6 +7,7 @@ import { SpraywallGradeFilterDialogCloseData } from './spraywall-grade-filter-di
 import { CloseModalEvent } from '../../../core/modal/modal/close-modal-event';
 import { IModal } from '../../../core/modal/modal/modal.interface';
 import { GreaterThanValidator } from '../../../core/validators/greater-than-validator';
+import { FontGrade } from '../../../core/enums/font-grade.enum';
 
 interface ISpraywallFilterForm {
   gradeMin: number | undefined;
@@ -26,6 +27,7 @@ export class SpraywallGradeFilterDialog implements IModal, OnDestroy {
   public closeModal = output<CloseModalEvent>();
 
   public canCloseWithoutPermission = true;
+  public fontGrade = FontGrade;
 
   public filterForm = this._fb.nonNullable.group<ISpraywallFilterForm>(
     {
