@@ -58,7 +58,9 @@
       <app-icon class="action-button" [icon]="'circuit-empty'"></app-icon>
       }
     </button>
-
+    <span class="toggle-label">Circuit (intended for roundtrips)</span>
+  </div>
+  <div class="form-group form-input">
     <button
       type="button"
       class="button action-button"
@@ -69,7 +71,9 @@
       <app-icon class="action-button" [icon]="'no-match-empty'"></app-icon>
       }
     </button>
-
+    <span class="toggle-label">No hand matching</span>
+  </div>
+  <div class="form-group form-input">
     <button
       type="button"
       class="button action-button"
@@ -80,7 +84,9 @@
       <app-icon class="action-button" [icon]="'free-feet-empty'"></app-icon>
       }
     </button>
-
+    <span class="toggle-label">Free feet (feets can use all holds)</span>
+  </div>
+  <div class="form-group form-input">
     <button
       type="button"
       class="button action-button wip-button"
@@ -92,23 +98,8 @@
       <app-icon class="action-button" [icon]="'warning-empty'"></app-icon>
       }
     </button>
-    <!-- <label for="isCircuit" class="group-label">circuit</label> -->
+    <span class="toggle-label">Work in Progress (only visible to you)</span>
   </div>
-
-  <!-- <div class="form-group form-input" [class.disabled]="saveForm.isCircuit().disabled()">
-    <input id="isCircuit" type="checkbox" [formField]="saveForm.isCircuit" />
-    <label for="isCircuit" class="group-label">circuit</label>
-  </div>
-
-  <div class="form-group form-input" [class.disabled]="saveForm.noMatch().disabled()">
-    <input id="noMatch" type="checkbox" [formField]="saveForm.noMatch" />
-    <label for="noMatch" class="group-label">no match</label>
-  </div>
-
-  <div class="form-group form-input" [class.disabled]="saveForm.freeFeet().disabled()">
-    <input id="freeFeet" type="checkbox" [formField]="saveForm.freeFeet" />
-    <label for="freeFeet" class="group-label">free feet</label>
-  </div> -->
 
   <div class="form-group form-action">
     <div class="container">

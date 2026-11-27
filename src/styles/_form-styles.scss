@@ -129,6 +129,12 @@ input:focus::placeholder {
   margin: 0px 8px;
 }
 
+.toggle-label {
+  position: relative;
+  padding-left: 10px;
+  color: $gray;
+}
+
 .checkbox-row {
   align-items: center;
   display: flex;
