@@ -5,6 +5,17 @@ namespace Thecell.Bibaboulder.Model.Mapping;
 
 public static class LineMapping
 {
+    public static InteractiveMapLineDto MapToInteractiveMapLineDto(this Line line)
+    {
+        return new InteractiveMapLineDto
+        {
+            Id = line.Id,
+            Identifier = line.Identifier,
+            FontGrade = line.FontGrade,
+            Name = line.Name
+        };
+    }
+
     public static LineDto MapToLineDto(this Line line)
     {
         return new LineDto

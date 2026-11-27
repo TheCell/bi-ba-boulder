@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { BlocDto, LineDto, LinesService, SectorDto } from '@api-net/index';
+import { BlocDto, InteractiveMapLineDto, LinesService, SectorDto } from '@api-net/index';
 import { CommonOverview } from '../../core/common-overview/common-overview';
 import { InteractiveMap } from './interactive-map/interactive-map';
 import { AuthSessionStateService } from '../../auth/auth-session-state.service';
@@ -19,7 +19,7 @@ export class SectorComponent implements OnInit {
 
   public sector: SectorDto;
   public blocs = signal<BlocDto[]>([]);
-  public lines = signal<LineDto[]>([]);
+  public lines = signal<InteractiveMapLineDto[]>([]);
   public readonly outdoorAreaId: string | null;
 
   public constructor() {
@@ -29,10 +29,8 @@ export class SectorComponent implements OnInit {
   }
 
   public ngOnInit(): void {
-    // todo
-    console.log(this.sector.id);
-    // this.linesService.getLinesBySector(this.sector.id).subscribe(lines => {
-    //   this.lines.set(lines);
-    // });
+    this.linesService.getLinesBySector(this.sector.id).subscribe((lines) => {
+      this.lines.set(lines);
+    });
   }
 }

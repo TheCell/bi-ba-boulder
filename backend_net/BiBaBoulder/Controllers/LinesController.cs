@@ -17,6 +17,7 @@ namespace Thecell.Bibaboulder.BiBaBoulder.Controllers;
 public class LinesController : ControllerBase
 {
     private readonly IQueryHandler<GetLinesByBlocIdQuery, ICollection<LineDto>> _getLinesByBlocIdQueryHandler;
+    private readonly IQueryHandler<GetLinesBySectorQuery, ICollection<InteractiveMapLineDto>> _getLinesBySectorQueryHandler;
     private readonly IQueryHandler<GetLineQuery, LineDto> _getLineQueryHandler;
     private readonly ICommandHandler<CreateLineCommand> _createLineCommandHandler;
     private readonly ICommandHandler<UpdateLineCommand> _updateLineCommandHandler;
@@ -24,12 +25,14 @@ public class LinesController : ControllerBase
 
     public LinesController(
         IQueryHandler<GetLinesByBlocIdQuery, ICollection<LineDto>> getLinesByBlocIdQueryHandler,
+        IQueryHandler<GetLinesBySectorQuery, ICollection<InteractiveMapLineDto>> getLinesBySectorQueryHandler,
         IQueryHandler<GetLineQuery, LineDto> getLineQueryHandler,
         ICommandHandler<CreateLineCommand> createLineCommandHandler,
         ICommandHandler<UpdateLineCommand> updateLineCommandHandler,
         ICommandHandler<DeleteLineCommand> deleteLineCommandHandler)
     {
         _getLinesByBlocIdQueryHandler = getLinesByBlocIdQueryHandler;
+        _getLinesBySectorQueryHandler = getLinesBySectorQueryHandler;
         _getLineQueryHandler = getLineQueryHandler;
         _createLineCommandHandler = createLineCommandHandler;
         _updateLineCommandHandler = updateLineCommandHandler;
@@ -50,6 +53,14 @@ public class LinesController : ControllerBase
     {
         return await _getLinesByBlocIdQueryHandler.HandleAsync(
             new GetLinesByBlocIdQuery { BlocId = blocId });
+    }
+
+    [HttpGet("by-sector/{sectorId}")]
+    [AllowAnonymous]
+    public async Task<ICollection<InteractiveMapLineDto>> GetLinesBySector(Guid sectorId)
+    {
+        return await _getLinesBySectorQueryHandler.HandleAsync(
+            new GetLinesBySectorQuery { SectorId = sectorId });
     }
 
     [HttpPost("for-bloc/{blocId}")]

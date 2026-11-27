@@ -6,6 +6,15 @@ namespace TheCell.Bibaboulder.Sharedtests.Assertions;
 
 public static class LineAssertion
 {
+    public static void Assert(Line expected, InteractiveMapLineDto actual)
+    {
+        Xunit.Assert.Equal(expected.Id, actual.Id);
+        expected.Id.AssertV7();
+        Xunit.Assert.Equal(expected.Identifier, actual.Identifier);
+        Xunit.Assert.Equal(expected.Name, actual.Name);
+        Xunit.Assert.Equal(expected.FontGrade, actual.FontGrade);
+    }
+
     public static void Assert(Line expected, LineDto actual)
     {
         Xunit.Assert.Equal(expected.Id, actual.Id);

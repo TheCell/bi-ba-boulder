@@ -2,7 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { InteractiveMapLegend } from './interactive-map-legend/interactive-map-legend';
 import { InteractiveMapView } from './interactive-map-view/interactive-map-view';
 import { InteractiveMapLineData } from './interactive-map-legend/interactive-map-line-data';
-import { BlocDto, LineDto } from '@api-net/index';
+import { BlocDto, InteractiveMapLineDto } from '@api-net/index';
 import { FontGrade } from '../../../core/enums/font-grade.enum';
 
 @Component({
@@ -13,7 +13,7 @@ import { FontGrade } from '../../../core/enums/font-grade.enum';
 })
 export class InteractiveMap {
   public blocs = input.required<BlocDto[]>();
-  public lines = input.required<LineDto[]>();
+  public lines = input.required<InteractiveMapLineDto[]>();
 
   public mapLines = computed(() => {
     const interactiveMapLines: InteractiveMapLineData[] = [];

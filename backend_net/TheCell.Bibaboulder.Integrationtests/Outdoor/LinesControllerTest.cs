@@ -263,6 +263,38 @@ public class LinesControllerTest : BaseTest
     }
 
     [Fact]
+    public async Task GetLinesBySector_PublicSectorAsAnonymous_Ok()
+    {
+        var (bloc, lines) = await PrepareData(isSectorPublic: true);
+
+        var response = await Client().GetAsync($"{_baseUrl}/by-sector/{bloc.SectorId}", TestContext.Current.CancellationToken);
+
+        response.EnsureSuccessStatusCode();
+        var result = await response.Content.ReadFromJsonAsync<List<InteractiveMapLineDto>>(cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.NotNull(result);
+        Assert.Equal(lines.Count, result.Count);
+        foreach (var lineFromDb in lines)
+        {
+            LineAssertion.Assert(lineFromDb, result.Single(line => line.Id == lineFromDb.Id));
+        }
+    }
+
+    [Fact]
+    public async Task GetLinesBySector_PrivateSectorAsAnonymous_Ok()
+    {
+        var (bloc, _) = await PrepareData();
+
+        var response = await Client().GetAsync($"{_baseUrl}/by-sector/{bloc.SectorId}", TestContext.Current.CancellationToken);
+
+        response.EnsureSuccessStatusCode();
+        var result = await response.Content.ReadFromJsonAsync<List<InteractiveMapLineDto>>(cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.NotNull(result);
+        Assert.Empty(result);
+    }
+
+    [Fact]
     public async Task CreateLineForBloc_Anonymous_Unauthorized()
     {
         var bloc = await PrepareBloc();
