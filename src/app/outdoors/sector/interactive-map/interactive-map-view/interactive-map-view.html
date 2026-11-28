@@ -1,2 +1,16 @@
-<figure id="bar"></figure>
-
+<figure class="map">
+  <svg
+    #map
+    [attr.viewBox]="'0 0 ' + width + ' ' + height"
+    [attr.width]="width"
+    [attr.height]="height"
+    role="img"
+    aria-label="OpenStreetMap with boulder outlines">
+    <g class="tiles"></g>
+    <g class="boulders"></g>
+  </svg>
+  <figcaption>
+    &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
+    contributors
+  </figcaption>
+</figure>

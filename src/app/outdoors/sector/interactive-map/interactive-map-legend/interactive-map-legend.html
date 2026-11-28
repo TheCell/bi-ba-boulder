@@ -1,1 +1,9 @@
-<p>interactive-map-legend works!</p>,
+<div class="list-content">
+  @for (line of lines(); track line.id) {
+  <div class="item">
+    <div class="fontGrade">{{line.grade}}</div>
+    <div class="name">{{line.name}}</div>
+  </div>
+  }
+</div>
+
