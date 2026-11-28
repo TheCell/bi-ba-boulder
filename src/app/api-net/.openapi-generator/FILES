@@ -59,6 +59,7 @@ model/deleteOutdoorAreaCommand.ts
 model/deleteSectorCommand.ts
 model/deleteUriAliasCommand.ts
 model/deleteUserSectorAccessCommand.ts
+model/interactiveMapLineDto.ts
 model/lineData.ts
 model/lineDto.ts
 model/lineMetadataDto.ts

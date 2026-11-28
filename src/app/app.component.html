@@ -9,12 +9,12 @@
           routerLinkActive="active"
           [routerLinkActiveOptions]="{ exact: true }"
           ariaCurrentWhenActive="page">
-          {{ navigationItem.label }}
           @if (navigationItem.isArea) {
             <app-icon [icon]="rlaMap.isActive ? 'map-filled' : 'map-empty'" [isFocused]="true"></app-icon>
           } @else if (navigationItem.isSector) {
             <app-icon [icon]="rlaMap.isActive ? 'map-marked-filled' : 'map-marked-empty'" [isFocused]="true"></app-icon>
           }
+          {{ navigationItem.label }}
         </a>
       </li>
     }
@@ -30,14 +30,10 @@
         >
       </li>
       <li>
-        <a [routerLink]="['admin', 'sectors']" routerLinkActive="active" ariaCurrentWhenActive="page"
-          >Sectors</a
-        >
+        <a [routerLink]="['admin', 'sectors']" routerLinkActive="active" ariaCurrentWhenActive="page">Sectors</a>
       </li>
       <li>
-        <a [routerLink]="['admin', 'blocs']" routerLinkActive="active" ariaCurrentWhenActive="page"
-          >Blocs</a
-        >
+        <a [routerLink]="['admin', 'blocs']" routerLinkActive="active" ariaCurrentWhenActive="page">Blocs</a>
       </li>
       <li>
         <a [routerLink]="['admin', 'uri-aliases']" routerLinkActive="active" ariaCurrentWhenActive="page"

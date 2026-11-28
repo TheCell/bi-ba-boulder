@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 import { Subject } from 'rxjs';
 import { BffUserClaim } from './bff-auth.service';
 
@@ -6,50 +6,48 @@ import { BffUserClaim } from './bff-auth.service';
   providedIn: 'root'
 })
 export class AuthSessionStateService {
-  private claims: BffUserClaim[] = [];
-  private authenticated = false;
+  private claims = signal<BffUserClaim[]>([]);
+  private _isLoggedIn = signal(false);
 
   public authStateChanged$ = new Subject<boolean>();
+  public isLoggedIn = computed(() => this._isLoggedIn());
+
+  public isAdmin = computed(() => {
+    return (
+      this._isLoggedIn() && this.claims().some((claim) => claim.type.includes('claims/role') && claim.value === 'admin')
+    );
+  });
+
+  public canManageContent = computed(() => {
+    const claims = this.claims();
+    return (
+      this._isLoggedIn() &&
+      (claims.some((claim) => claim.type.includes('claims/role') && claim.value === 'contentadmin') ||
+        claims.some((claim) => claim.type.includes('claims/role') && claim.value === 'admin'))
+    );
+  });
 
   public setAuthenticated(claims: BffUserClaim[]): void {
-    this.claims = claims;
+    this.claims.set(claims);
     this.setAuthenticatedFlag(true);
   }
 
   public setUnauthenticated(): void {
-    this.claims = [];
+    this.claims.set([]);
     this.setAuthenticatedFlag(false);
   }
 
-  public isLoggedIn(): boolean {
-    return this.authenticated;
-  }
-
-  public isAdmin(): boolean {
-    return this.hasRole('admin');
-  }
-
-  public canManageContent(): boolean {
-    return this.hasRole('contentadmin') || this.hasRole('admin');
-  }
-
-  public hasRole(role: string): boolean {
-    return (
-      this.authenticated && this.claims.some((claim) => claim.type.includes('claims/role') && claim.value === role)
-    );
-  }
-
   public getClaimValue(type: string): string | undefined {
-    const claim = this.claims.find((item) => item.type === type);
+    const claim = this.claims().find((item) => item.type === type);
     return claim?.value;
   }
 
   private setAuthenticatedFlag(isAuthenticated: boolean): void {
-    if (this.authenticated === isAuthenticated) {
+    if (this._isLoggedIn() === isAuthenticated) {
       return;
     }
 
-    this.authenticated = isAuthenticated;
+    this._isLoggedIn.set(isAuthenticated);
     this.authStateChanged$.next(isAuthenticated);
   }
 }

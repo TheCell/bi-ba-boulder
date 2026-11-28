@@ -12,6 +12,7 @@ import { HttpHeaders }                                       from '@angular/comm
 import { Observable }                                        from 'rxjs';
 
 import { CreateLineCommand } from '../model/models';
+import { InteractiveMapLineDto } from '../model/models';
 import { LineDto } from '../model/models';
 import { UpdateLineCommand } from '../model/models';
 
@@ -52,6 +53,13 @@ export interface LinesServiceInterface {
      * @param blocId 
      */
     getLinesByBlocId(blocId: string, extraHttpRequestParams?: any): Observable<Array<LineDto>>;
+
+    /**
+     * 
+     * 
+     * @param sectorId 
+     */
+    getLinesBySector(sectorId: string, extraHttpRequestParams?: any): Observable<Array<InteractiveMapLineDto>>;
 
     /**
      * 

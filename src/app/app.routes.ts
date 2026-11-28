@@ -11,7 +11,7 @@ import { SpraywallEditor } from './spraywalls/spraywall-editor/spraywall-editor'
 import { spraywallProblemResolver } from './core/resolvers/spraywall-problem.resolver';
 import { OutdoorBloc } from './outdoors/outdoor-bloc/outdoor-bloc';
 import { OutdoorEditor } from './outdoors/outdoor-editor/outdoor-editor';
-import { lineResolver } from './core/resolvers/line.resolver';
+import { lineBySectorResolver, lineResolver } from './core/resolvers/line.resolver';
 import { ChangelogComponent } from './changelog/changelog.component';
 import { OutdoorAreaOverview } from './outdoors/outdoor-area-overview/outdoor-area-overview';
 import { outdoorAreaResolver } from './core/resolvers/outdoor-area.resolver';
@@ -63,6 +63,7 @@ export const routes: Routes = [
     resolve: {
       outdoorArea: outdoorAreaResolver,
       blocs: blocsOfSectorResolver,
+      lines: lineBySectorResolver,
       sector: sectorResolver
     }
   },
@@ -81,6 +82,7 @@ export const routes: Routes = [
     component: SectorComponent,
     resolve: {
       blocs: blocsOfSectorResolver,
+      lines: lineBySectorResolver,
       sector: sectorResolver
     }
   },

@@ -1143,6 +1143,56 @@
         }
       }
     },
+    "/api/Lines/by-sector/{sectorId}": {
+      "get": {
+        "tags": [
+          "Lines"
+        ],
+        "operationId": "getLinesBySector",
+        "parameters": [
+          {
+            "name": "sectorId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InteractiveMapLineDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InteractiveMapLineDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InteractiveMapLineDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/Lines/for-bloc/{blocId}": {
       "post": {
         "tags": [
@@ -3364,6 +3414,38 @@
       },
       "FontGrade": {
         "type": "integer"
+      },
+      "InteractiveMapLineDto": {
+        "required": [
+          "id",
+          "identifier"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "fontGrade": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/FontGrade"
+              }
+            ]
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
       },
       "LineData": {
         "type": "object",

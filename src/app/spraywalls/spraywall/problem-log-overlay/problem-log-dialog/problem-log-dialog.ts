@@ -9,6 +9,7 @@ import { Icon } from '../../../../core/icon/icon';
 import { IModal } from '../../../../core/modal/modal/modal.interface';
 import { CloseModalEvent } from '../../../../core/modal/modal/close-modal-event';
 import { StarRating } from '../../../../core/special-form-fields/star-rating/star-rating';
+import { FontGrade } from '../../../../core/enums/font-grade.enum';
 
 interface IProblemLogForm {
   id?: string;
@@ -45,6 +46,7 @@ export class ProblemLogDialog implements IModal, OnDestroy {
 
   public canCloseWithoutPermission: boolean;
   public isLoading = false;
+  public fontGrade = FontGrade;
   public saveForm = form(this.saveModel, (schemaPath) => {
     disabled(schemaPath.rating, { when: ({ valueOf }) => valueOf(schemaPath.isSent) });
   });

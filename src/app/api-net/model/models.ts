@@ -18,6 +18,7 @@ export * from './deleteOutdoorAreaCommand';
 export * from './deleteSectorCommand';
 export * from './deleteUriAliasCommand';
 export * from './deleteUserSectorAccessCommand';
+export * from './interactiveMapLineDto';
 export * from './lineData';
 export * from './lineDto';
 export * from './lineMetadataDto';

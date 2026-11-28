@@ -13,6 +13,7 @@ import { IModal } from '../../core/modal/modal/modal.interface';
 import { ToastService } from '../../core/toast-container/toast.service';
 import { Icon } from '../../core/icon/icon';
 import { disabled, form, FormField } from '@angular/forms/signals';
+import { FontGrade } from '../../core/enums/font-grade.enum';
 
 interface ISpraywallForm {
   name: string;
@@ -52,6 +53,7 @@ export class SpraywallSaveDialog implements IModal {
 
   public canCloseWithoutPermission = true;
   public isLoading = false;
+  public fontGrade = FontGrade;
   public saveForm = form(this.saveModel, (schemaPath) => {
     disabled(schemaPath.name, { when: () => this.isDisabled() });
     disabled(schemaPath.description, { when: () => this.isDisabled() });

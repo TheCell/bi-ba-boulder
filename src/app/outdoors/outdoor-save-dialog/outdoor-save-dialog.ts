@@ -9,6 +9,7 @@ import { IModal } from '../../core/modal/modal/modal.interface';
 import { LinesService } from '@api-net/index';
 import { ToastService } from '../../core/toast-container/toast.service';
 import { Icon } from '../../core/icon/icon';
+import { FontGrade } from '../../core/enums/font-grade.enum';
 
 interface IOutdoorForm {
   name: string;
@@ -43,6 +44,7 @@ export class OutdoorSaveDialog implements IModal {
 
   public canCloseWithoutPermission = true;
   public isLoading = false;
+  public fontGrade = FontGrade;
   public isSubmitDisabled = computed(() => this.isLoading || this.saveForm().disabled() || this.saveForm().invalid());
   public saveForm = form(this.saveModel, (schemaPath) => {
     disabled(schemaPath.name, { when: () => this.isDisabled() });
