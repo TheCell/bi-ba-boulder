@@ -27,6 +27,26 @@
   color: $primary;
 }
 
-// todo grade color when selected for ranges ex. 6a - 6c+
+.fontGrade.highlightingActive {
+  color: unset;
+}
 
-// todo other linegrades should turn gray
+.highlightGrade {
+  color: #F0D02E;
+}
+
+.highlightGradeOneUp {
+  color: #E66E00;
+}
+
+.highlightGradeTwoUp {
+  color: #D51B00;
+}
+
+.highlightGradeOneDown {
+  color: #56E7FF;
+}
+
+.highlightGradeTwoDown {
+  color: #00B0F0;
+}

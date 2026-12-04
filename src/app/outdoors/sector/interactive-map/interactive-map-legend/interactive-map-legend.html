@@ -1,9 +1,19 @@
 <div class="list-content">
-  @for (line of lines(); track line.id) {
-  <div class="item">
-    <div class="fontGrade">{{line.grade}}</div>
+  @for (line of enhancedLines(); track line.id) {
+  <div class="item" (mousedown)="setHighlightedLine(line.id)" (mouseup)="setHighlightedLine()">
+    <div
+      [ngClass]="{
+        fontGrade: line.highlightedShade === undefined,
+        highlightingActive: currentlySelectedLineId() !== null,
+        highlightGrade: line.highlightedShade === 0,
+        highlightGradeOneDown: line.highlightedShade === -1,
+        highlightGradeTwoDown: line.highlightedShade === -2,
+        highlightGradeOneUp: line.highlightedShade === 1,
+        highlightGradeTwoUp: line.highlightedShade === 2
+      }">
+      {{line.grade}}
+    </div>
     <div class="name">{{line.name}}</div>
   </div>
   }
 </div>
-

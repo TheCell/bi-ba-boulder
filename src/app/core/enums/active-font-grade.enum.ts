@@ -1,0 +1,31 @@
+export enum ActiveFontGrade {
+  THREE = '3', // 7
+  FOUR = '4', // 10
+  FOUR_PLUS = '4+', // 11
+  FIVE = '5', // 13
+  FIVE_PLUS = '5+', // 14
+  SIX_A = '6A', // 16
+  SIX_A_PLUS = '6A+', // 17
+  SIX_B = '6B', // 19
+  SIX_B_PLUS = '6B+', // 20
+  SIX_C = '6C', // 22
+  SIX_C_PLUS = '6C+', // 23
+  SEVEN_A = '7A', // 25
+  SEVEN_A_PLUS = '7A+', // 26
+  SEVEN_B = '7B', // 28
+  SEVEN_B_PLUS = '7B+', // 29
+  SEVEN_C = '7C', // 31
+  SEVEN_C_PLUS = '7C+', // 32
+  EIGHT_A = '8A', // 34
+  EIGHT_A_PLUS = '8A+', // 35
+  EIGHT_B = '8B', // 37
+  EIGHT_B_PLUS = '8B+', // 38
+  EIGHT_C = '8C', // 40
+  EIGHT_C_PLUS = '8C+', // 41
+  NINE_A = '9A', // 43
+  NINE_A_PLUS = '9A+', // 44
+  NINE_B = '9B', // 46
+  NINE_B_PLUS = '9B+', // 47
+  NINE_C = '9C', // 49
+  NINE_C_PLUS = '9C+' // 50
+}
