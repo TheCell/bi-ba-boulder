@@ -1,4 +1,5 @@
 using System;
+using Thecell.Bibaboulder.Model.Model.Outdoor;
 
 namespace Thecell.Bibaboulder.Model.Dto.Outdoor;
 
@@ -10,6 +11,7 @@ public class BlocDto
     public required string Name { get; set; }
     public string? Description { get; set; }
     public string? Coordinates { get; set; }
+    public GeoJsonPolygon? MapPolygon { get; set; }
     public string? BlocLowRes { get; set; }
     public string? BlocMedRes { get; set; }
     public string? BlocHighRes { get; set; }

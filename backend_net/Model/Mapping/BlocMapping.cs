@@ -15,6 +15,7 @@ public static class BlocMapping
             SectorId = bloc.SectorId,
             Name = bloc.Name,
             Description = bloc.Description,
+            MapPolygon = bloc.MapPolygon,
             BlocLowRes = bloc.BlocLowRes,
             BlocMedRes = bloc.BlocMedRes,
             BlocHighRes = bloc.BlocHighRes,

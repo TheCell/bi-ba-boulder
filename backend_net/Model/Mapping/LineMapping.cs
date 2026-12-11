@@ -10,9 +10,11 @@ public static class LineMapping
         return new InteractiveMapLineDto
         {
             Id = line.Id,
+            BlocId = line.BlocId,
             Identifier = line.Identifier,
             FontGrade = line.FontGrade,
-            Name = line.Name
+            Name = line.Name,
+            BoundaryPosition = line.Data.BoundaryPosition
         };
     }
 
