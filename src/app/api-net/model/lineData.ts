@@ -8,11 +8,13 @@
  * Do not edit the class manually.
  */
 import { SceneMarking } from './sceneMarking';
+import { BlocBoundaryPosition } from './blocBoundaryPosition';
 
 
 export interface LineData { 
     positions?: Array<Array<number>>;
     someMoreStuff?: string | null;
     sceneMarkings?: Array<SceneMarking>;
+    boundaryPosition?: BlocBoundaryPosition | null;
 }
 

@@ -1,4 +1,5 @@
 export * from './addSpraywallToBoulderGymCommand';
+export * from './blocBoundaryPosition';
 export * from './blocDto';
 export * from './boulderGymDto';
 export * from './boulderLogDto';
@@ -18,6 +19,7 @@ export * from './deleteOutdoorAreaCommand';
 export * from './deleteSectorCommand';
 export * from './deleteUriAliasCommand';
 export * from './deleteUserSectorAccessCommand';
+export * from './geoJsonPolygon';
 export * from './interactiveMapLineDto';
 export * from './lineData';
 export * from './lineDto';

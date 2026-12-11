@@ -7,6 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { GeoJsonPolygon } from './geoJsonPolygon';
 
 
 export interface BlocDto { 
@@ -16,6 +17,7 @@ export interface BlocDto {
     name: string;
     description?: string | null;
     coordinates?: string | null;
+    mapPolygon?: GeoJsonPolygon | null;
     blocLowRes?: string | null;
     blocMedRes?: string | null;
     blocHighRes?: string | null;

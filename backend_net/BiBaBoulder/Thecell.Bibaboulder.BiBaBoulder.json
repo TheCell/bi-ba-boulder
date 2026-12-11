@@ -2788,6 +2788,31 @@
           }
         }
       },
+      "BlocBoundaryPosition": {
+        "required": [
+          "ringIndex",
+          "edgeIndex",
+          "fraction"
+        ],
+        "type": "object",
+        "properties": {
+          "ringIndex": {
+            "type": "integer",
+            "description": "Ring number in the GeoJSON polygon. Ring zero is the exterior boundary.",
+            "format": "int32"
+          },
+          "edgeIndex": {
+            "type": "integer",
+            "description": "Edge starting at this coordinate and ending at the next coordinate in the ring.",
+            "format": "int32"
+          },
+          "fraction": {
+            "type": "number",
+            "description": "Fraction along the edge, from zero at its start to one at its end.",
+            "format": "double"
+          }
+        }
+      },
       "BlocDto": {
         "required": [
           "id",
@@ -2823,6 +2848,16 @@
             "type": [
               "null",
               "string"
+            ]
+          },
+          "mapPolygon": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/GeoJsonPolygon"
+              }
             ]
           },
           "blocLowRes": {
@@ -3415,14 +3450,47 @@
       "FontGrade": {
         "type": "integer"
       },
+      "GeoJsonPolygon": {
+        "required": [
+          "type",
+          "coordinates"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/GeoJsonPolygonType"
+          },
+          "coordinates": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "format": "double"
+                }
+              }
+            }
+          }
+        }
+      },
+      "GeoJsonPolygonType": {
+        "type": "integer"
+      },
       "InteractiveMapLineDto": {
         "required": [
           "id",
+          "blocId",
           "identifier"
         ],
         "type": "object",
         "properties": {
           "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "blocId": {
             "type": "string",
             "format": "uuid"
           },
@@ -3443,6 +3511,16 @@
             "type": [
               "null",
               "string"
+            ]
+          },
+          "boundaryPosition": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/BlocBoundaryPosition"
+              }
             ]
           }
         }
@@ -3471,6 +3549,16 @@
             "items": {
               "$ref": "#/components/schemas/SceneMarking"
             }
+          },
+          "boundaryPosition": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/BlocBoundaryPosition"
+              }
+            ]
           }
         }
       },
