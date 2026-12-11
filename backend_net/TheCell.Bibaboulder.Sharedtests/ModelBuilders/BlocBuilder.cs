@@ -31,6 +31,12 @@ public class BlocBuilder : BuilderBase<Bloc>
         return this;
     }
 
+    public BlocBuilder SetMapPolygon(GeoJsonPolygon? value)
+    {
+        _instance.MapPolygon = value;
+        return this;
+    }
+
     public BlocBuilder SetSectorId(Guid value)
     {
         _instance.SectorId = value;

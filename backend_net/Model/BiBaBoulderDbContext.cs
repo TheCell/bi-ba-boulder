@@ -57,6 +57,13 @@ public class BiBaBoulderDbContext : DbContext, IBiBaBoulderDbContext
                 json => JsonSerializer.Deserialize<LineData>(json, options)!
             );
 
+        modelBuilder.Entity<Bloc>()
+            .Property(bloc => bloc.MapPolygon)
+            .HasConversion(
+                polygon => polygon == null ? null : JsonSerializer.Serialize(polygon, options),
+                json => json == null ? null : JsonSerializer.Deserialize<GeoJsonPolygon>(json, options)
+            );
+
         modelBuilder.Entity<UserSectorAccess>()
             .HasKey(usa => new { usa.UserId, usa.SectorId });
 

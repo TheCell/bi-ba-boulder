@@ -23,6 +23,10 @@ public static class LineDataAssertion
             var actualSceneMarking = actual.SceneMarkings[i];
             Assert(expectedSceneMarking, actualSceneMarking);
         }
+
+        Xunit.Assert.Equal(expected.BoundaryPosition?.RingIndex, actual.BoundaryPosition?.RingIndex);
+        Xunit.Assert.Equal(expected.BoundaryPosition?.EdgeIndex, actual.BoundaryPosition?.EdgeIndex);
+        Xunit.Assert.Equal(expected.BoundaryPosition?.Fraction, actual.BoundaryPosition?.Fraction);
     }
 
     public static void Assert(SceneMarking expected, SceneMarking actual)
