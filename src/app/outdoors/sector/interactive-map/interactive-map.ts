@@ -18,6 +18,28 @@ export class InteractiveMap {
   public mapLines = computed(() => {
     const interactiveMapLines: InteractiveMapLineData[] = [];
     const lines = this.lines();
+
+    for (const grade of Object.values(FontGrade)) {
+      interactiveMapLines.push({
+        id: `grade-${grade}`,
+        name: grade,
+        grade: grade
+      });
+    }
+
+    interactiveMapLines.push({
+      id: `grade-undefined`,
+      name: 'Undefined',
+      grade: undefined
+    });
+    for (const line of lines) {
+      const grade = line.fontGrade != null ? Object.values(FontGrade)[line.fontGrade] : undefined;
+      interactiveMapLines.push({
+        id: line.id,
+        name: '' + line.name,
+        grade: grade
+      });
+    }
     for (const line of lines) {
       const grade = line.fontGrade != null ? Object.values(FontGrade)[line.fontGrade] : undefined;
       interactiveMapLines.push({

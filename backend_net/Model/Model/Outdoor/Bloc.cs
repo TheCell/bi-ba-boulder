@@ -18,6 +18,8 @@ public class Bloc : VersionedEntity
 
     public string? Coordinates { get; set; }
 
+    public GeoJsonPolygon? MapPolygon { get; set; }
+
     [MaxLength(2048)]
     public string? BlocLowRes { get; set; }
 

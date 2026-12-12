@@ -8,6 +8,7 @@ public class LineData
     public List<double[]> Positions { get; set; } = [];
     public string? SomeMoreStuff { get; set; } = string.Empty;
     public List<SceneMarking> SceneMarkings { get; set; } = [];
+    public BlocBoundaryPosition? BoundaryPosition { get; set; }
 }
 
 public class SceneMarking

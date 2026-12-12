@@ -634,6 +634,19 @@ public class LinesControllerTest : BaseTest
         var bloc = new BlocBuilder()
             .SetName(_bogus.Lorem.Slug())
             .SetSectorId(sector.Id)
+            .SetMapPolygon(new GeoJsonPolygon
+            {
+                Type = GeoJsonPolygonType.Polygon,
+                Coordinates =
+                [
+                    [
+                        [7.667744, 46.532],
+                        [7.667744, 46.5322],
+                        [7.6678, 46.5322],
+                        [7.667744, 46.532]
+                    ]
+                ]
+            })
             .Build();
         await BiBaBoulderDbContext.InsertEntityAndSaveChangesAsync(bloc);
 
@@ -649,7 +662,13 @@ public class LinesControllerTest : BaseTest
                 [-0.8181475999640135, 4.387868646064916, -1.8669995023170851],
                 [-0.3406801199316895, 5.988204120956535, -0.8902311027259602],
                 [1.91972164868996, 6.697299204986229, 0.201622173490428]
-            ]
+            ],
+            BoundaryPosition = new BlocBoundaryPosition
+            {
+                RingIndex = 0,
+                EdgeIndex = 1,
+                Fraction = 0.4
+            }
         };
 
         for (var i = 0; i < 3; i++)

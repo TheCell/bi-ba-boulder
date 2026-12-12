@@ -7,12 +7,15 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { BlocBoundaryPosition } from './blocBoundaryPosition';
 
 
 export interface InteractiveMapLineDto { 
     id: string;
+    blocId: string;
     identifier: string;
     fontGrade?: number;
     name?: string | null;
+    boundaryPosition?: BlocBoundaryPosition | null;
 }
 
