@@ -1,10 +1,12 @@
-"""Select a connected hold region by matching the source texture to a seed face."""
+"""Select a connected hold region using source texture and local base-plane geometry."""
 
 import os
 from array import array
+from math import cos, radians
 
 import bmesh
 import bpy
+from mathutils import Vector
 
 
 SOURCE_OBJ_PATH = "//../LOD/Bimano-Spraywall-2026_Model_14.obj"
@@ -85,7 +87,81 @@ def _face_adjacency(mesh):
     return adjacency
 
 
-def _grow_color_region(seed_index, tolerance, colors, adjacency):
+def _face_position(mesh, polygon):
+    position = Vector((0.0, 0.0, 0.0))
+    for vertex_index in polygon.vertices:
+        position += mesh.vertices[vertex_index].co
+    return position / len(polygon.vertices)
+
+
+def _local_base_plane(mesh, region, adjacency, seed_index):
+    boundary = {
+        adjacent_index
+        for face_index in region
+        for adjacent_index in adjacency[face_index]
+        if adjacent_index not in region
+    }
+    if len(boundary) < 3:
+        return None
+
+    cosine_limit = cos(radians(8.0))
+    best_cluster = []
+    best_area = 0.0
+    for face_index in boundary:
+        reference = mesh.polygons[face_index].normal.normalized()
+        cluster = [
+            candidate_index
+            for candidate_index in boundary
+            if reference.dot(mesh.polygons[candidate_index].normal.normalized()) >= cosine_limit
+        ]
+        area = sum(mesh.polygons[index].area for index in cluster)
+        if len(cluster) > len(best_cluster) or (
+            len(cluster) == len(best_cluster) and area > best_area
+        ):
+            best_cluster = cluster
+            best_area = area
+
+    if len(best_cluster) < 3:
+        return None
+
+    reference = mesh.polygons[best_cluster[0]].normal.normalized()
+    normal = Vector((0.0, 0.0, 0.0))
+    for face_index in best_cluster:
+        face_normal = mesh.polygons[face_index].normal.normalized()
+        if face_normal.dot(reference) < 0.0:
+            face_normal.negate()
+        normal += face_normal * mesh.polygons[face_index].area
+
+    if normal.length_squared < 1e-12:
+        return None
+    normal.normalize()
+    plane_offsets = sorted(
+        normal.dot(_face_position(mesh, mesh.polygons[index])) for index in best_cluster
+    )
+    edge_lengths = []
+    for face_index in best_cluster:
+        vertices = mesh.polygons[face_index].vertices
+        for index, vertex in enumerate(vertices):
+            next_vertex = vertices[(index + 1) % len(vertices)]
+            edge_lengths.append(
+                (mesh.vertices[vertex].co - mesh.vertices[next_vertex].co).length
+            )
+
+    median_edge_length = sorted(edge_lengths)[len(edge_lengths) // 2]
+    if plane_offsets[-1] - plane_offsets[0] > median_edge_length * 0.25:
+        return None
+
+    plane_offset = plane_offsets[len(plane_offsets) // 2]
+    seed_depth = normal.dot(_face_position(mesh, mesh.polygons[seed_index])) - plane_offset
+    if seed_depth < 0.0:
+        normal.negate()
+        plane_offset = -plane_offset
+        seed_depth = -seed_depth
+
+    return normal, plane_offset, seed_depth
+
+
+def _grow_color_region(seed_index, tolerance, colors, adjacency, allowed_faces=None):
     seed_color = colors[seed_index]
     tolerance_squared = tolerance * tolerance
     selected = {seed_index}
@@ -95,6 +171,8 @@ def _grow_color_region(seed_index, tolerance, colors, adjacency):
         face_index = pending.pop()
         for adjacent_index in adjacency[face_index]:
             if adjacent_index in selected:
+                continue
+            if allowed_faces is not None and adjacent_index not in allowed_faces:
                 continue
 
             color = colors[adjacent_index]
@@ -108,10 +186,29 @@ def _grow_color_region(seed_index, tolerance, colors, adjacency):
     return selected
 
 
+def _filter_region_by_base_plane(mesh, region, seed_index, adjacency, clearance):
+    plane = _local_base_plane(mesh, region, adjacency, seed_index)
+    if plane is None:
+        return region, None
+
+    normal, plane_offset, seed_depth = plane
+    effective_clearance = min(clearance, seed_depth)
+    allowed_faces = {
+        face_index
+        for face_index in region
+        if normal.dot(_face_position(mesh, mesh.polygons[face_index])) - plane_offset
+        >= effective_clearance
+    }
+    allowed_faces.add(seed_index)
+    return allowed_faces, len(region) - len(allowed_faces)
+
+
 class SPRAYWALL_OT_select_hold_faces_by_color(bpy.types.Operator):
     bl_idname = "spraywall.select_hold_faces_by_color"
     bl_label = "Select Hold Faces by Color"
-    bl_description = "Grow a connected face selection matching the seed face's source texture color"
+    bl_description = (
+        "Grow a texture-matched face region and optionally reject faces behind its local flat base"
+    )
     bl_options = {"REGISTER", "UNDO"}
 
     @classmethod
@@ -145,6 +242,7 @@ class SPRAYWALL_OT_select_hold_faces_by_color(bpy.types.Operator):
         materials_before = set(bpy.data.materials)
         images_before = set(bpy.data.images)
         selected_result = None
+        base_plane_removed = None
         failure = None
 
         try:
@@ -168,12 +266,29 @@ class SPRAYWALL_OT_select_hold_faces_by_color(bpy.types.Operator):
             image = _find_source_image(source_mesh)
             colors = _sample_face_colors(source_mesh, uv_layer, image)
             adjacency = _face_adjacency(target.data)
-            selected_result = _grow_color_region(
+            color_region = _grow_color_region(
                 seed_index,
                 context.scene.spraywall_hold_color_tolerance,
                 colors,
                 adjacency,
             )
+            if context.scene.spraywall_hold_use_base_plane:
+                allowed_faces, base_plane_removed = _filter_region_by_base_plane(
+                    target.data,
+                    color_region,
+                    seed_index,
+                    adjacency,
+                    context.scene.spraywall_hold_base_clearance,
+                )
+                selected_result = _grow_color_region(
+                    seed_index,
+                    context.scene.spraywall_hold_color_tolerance,
+                    colors,
+                    adjacency,
+                    allowed_faces,
+                )
+            else:
+                selected_result = color_region
         except RuntimeError as error:
             failure = str(error)
         finally:
@@ -222,6 +337,10 @@ class SPRAYWALL_OT_select_hold_faces_by_color(bpy.types.Operator):
         seed_color = colors[seed_index]
         low_saturation = max(seed_color) - min(seed_color) < 0.08
         message = f"Selected {len(selected_result)} connected faces."
+        if base_plane_removed is not None and base_plane_removed > 0:
+            message += f" Base plane excluded {base_plane_removed} faces."
+        elif base_plane_removed is None and context.scene.spraywall_hold_use_base_plane:
+            message += " No local flat base found; using color only."
         if low_saturation:
             message += " Seed color is muted; inspect for spill onto the wall."
         elif len(selected_result) > 500:
@@ -241,6 +360,9 @@ class SPRAYWALL_PT_select_hold_faces(bpy.types.Panel):
         layout = self.layout
         layout.label(text="Select one face on the hold as the seed.")
         layout.prop(context.scene, "spraywall_hold_color_tolerance")
+        layout.prop(context.scene, "spraywall_hold_use_base_plane")
+        if context.scene.spraywall_hold_use_base_plane:
+            layout.prop(context.scene, "spraywall_hold_base_clearance")
         layout.prop(context.scene, "spraywall_hold_source_obj")
         layout.operator(SPRAYWALL_OT_select_hold_faces_by_color.bl_idname)
         layout.label(text="Inspect the result before assigning the hold.")
@@ -253,7 +375,12 @@ CLASSES = (
 
 
 def register():
-    for property_name in ("spraywall_hold_color_tolerance", "spraywall_hold_source_obj"):
+    for property_name in (
+        "spraywall_hold_color_tolerance",
+        "spraywall_hold_use_base_plane",
+        "spraywall_hold_base_clearance",
+        "spraywall_hold_source_obj",
+    ):
         if hasattr(bpy.types.Scene, property_name):
             delattr(bpy.types.Scene, property_name)
 
@@ -269,6 +396,19 @@ def register():
         max=0.5,
         default=0.2,
         precision=2,
+    )
+    bpy.types.Scene.spraywall_hold_use_base_plane = bpy.props.BoolProperty(
+        name="Use Flat-Base Filter",
+        description="Keep candidate faces in front of the locally estimated flat wall base",
+        default=True,
+    )
+    bpy.types.Scene.spraywall_hold_base_clearance = bpy.props.FloatProperty(
+        name="Base Clearance",
+        description="Minimum distance in front of the estimated base plane, in model units",
+        min=-0.1,
+        max=0.5,
+        default=0.0,
+        precision=3,
     )
     bpy.types.Scene.spraywall_hold_source_obj = bpy.props.StringProperty(
         name="Source OBJ",
