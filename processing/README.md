@@ -60,6 +60,14 @@ After sorting all UVs. Paint B values over all the holds that are on top of othe
 
 With Paint.NET you can paint Colors additively. Add a unique B value to each grouping.
 
+### Blender hold assignment helper
+
+`hold_texture_generator/prepare_spraywall_holds.py` automates the vertex-group and UV assignment after you select one hold's faces in Edit Mode. Run the script in Blender's Text Editor, then use the **Spraywall** tab in the 3D View sidebar. It creates a `Hold_####` vertex group, assigns the selected faces to one texel in the second UV map (`UVMap_Holds`), and saves a separate `*_holds.png` texture alongside the original map.
+
+Set **B Group** to the same nonzero value for holds that overlap; leave it at 0 for independent holds. The 2026 model is one connected scan mesh, so hold boundaries still need to be selected manually. Save the prepared scene under a new `.blend` filename to keep the source file unchanged.
+
+To reduce the manual selection, run `hold_texture_generator/select_hold_faces.py` as well. In Edit Mode, select one face near the center of a hold, set **Color Tolerance**, and click **Select Hold Faces by Color** in the same sidebar tab. It selects the connected faces with a similar color in the matching OBJ's diffuse texture; inspect the selection and adjust the tolerance before assigning it. The default source OBJ path is relative to the `.blend` file (`../LOD`).
+
 # Highlighting images
 The highlighting images are 128x128 pixels in 24 bit depth. If a file is opened and saved in paint it will be converted to 32 bit.
 Use Paint.NET.
