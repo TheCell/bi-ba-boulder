@@ -62,7 +62,7 @@ With Paint.NET you can paint Colors additively. Add a unique B value to each gro
 
 ### Blender hold assignment helper
 
-`hold_texture_generator/prepare_spraywall_holds.py` automates the vertex-group and UV assignment after you select one hold's faces in Edit Mode. Run the script in Blender's Text Editor, then use the **Spraywall** tab in the 3D View sidebar. It creates a `Hold_####` vertex group, assigns the selected faces to one texel in the second UV map (`UVMap_Holds`), and saves a separate `*_holds.png` texture alongside the original map.
+`hold_texture_generator/prepare_spraywall_holds.py` automates the vertex-group and UV assignment after you select one hold's faces in Edit Mode. Run the script in Blender's Text Editor, then use the **Spraywall** tab in the 3D View sidebar. It creates a `Hold_####` vertex group, assigns the selected faces to one texel in the second UV map (`UVMap_Holds`), starting at the top-left and filling each row left-to-right, and saves a separate `*_holds.png` texture alongside the original map.
 
 Set **B Group** to the same nonzero value for holds that overlap; leave it at 0 for independent holds. Because the 2026 model is one connected scan mesh, inspect the assisted selection and manually correct any missed or extra faces. Save the prepared scene under a new `.blend` filename to keep the source file unchanged.
 

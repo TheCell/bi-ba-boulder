@@ -123,7 +123,8 @@ def _used_texels(uv_layer, width, height):
 def _next_texel(image, used):
     pixels = image.pixels
     width, height = image.size
-    for y in range(height):
+    for row in range(height):
+        y = height - row - 1
         for x in range(width):
             if (x, y) in used:
                 continue
