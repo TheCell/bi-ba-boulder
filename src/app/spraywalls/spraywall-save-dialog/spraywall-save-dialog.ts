@@ -55,7 +55,6 @@ const nameAdjectives: readonly string[] = [
 const nameNouns: readonly string[] = [
   'crimp',
   'crux',
-  'dihedral',
   'dropknee',
   'dyno',
   'flag',
