@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
 using Bogus;
+using Microsoft.EntityFrameworkCore;
 using Thecell.Bibaboulder.Model.Authorization;
 using Thecell.Bibaboulder.Model.Dto.Indoor;
 using Thecell.Bibaboulder.Model.Enums;
@@ -66,6 +67,44 @@ public class SpraywallsControllerTest : BaseTest
 
         Assert.NotNull(result);
         SpraywallAssertion.Assert(spraywalls[0], result);
+    }
+
+    [Fact]
+    public async Task CreateSpraywall_ContentAdmin_Ok()
+    {
+        var contentAdmin = new UserBuilder()
+            .SetRoles(AuthorizationRoles.ContentAdmin)
+            .Build();
+        await BiBaBoulderDbContext.InsertEntityAndSaveChangesAsync(contentAdmin);
+
+        var command = new CreateSpraywallCommand
+        {
+            Name = "New Spraywall",
+            Description = "New indoor spraywall",
+            PreviewImageUri = "files/spraywalls/preview.jpg",
+            UvMap = "files/spraywalls/uv-map.png",
+            SpraywallModel = "files/spraywalls/model.json"
+        };
+
+        var response = await AuthenticatedClient(subjectId: contentAdmin.OidcSubject)
+            .PostAsync(_baseUrl, GetJsonHttpBody(command), TestContext.Current.CancellationToken);
+
+        response.EnsureSuccessStatusCode();
+        var result = await response.Content.ReadFromJsonAsync<SpraywallDto>(cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.NotNull(result);
+        Assert.Equal(command.Name, result.Name);
+        Assert.Equal(command.Description, result.Description);
+        Assert.Equal(command.PreviewImageUri, result.PreviewImageUri);
+        Assert.Equal(command.UvMap, result.UvMap);
+        Assert.Equal(command.SpraywallModel, result.SpraywallModel);
+
+        var spraywall = await BiBaBoulderDbContext.Spraywalls
+            .AsNoTracking()
+            .SingleAsync(s => s.Id == result.Id, TestContext.Current.CancellationToken);
+        Assert.Equal(command.UvMap, spraywall.UvMap);
+        Assert.Equal(command.SpraywallModel, spraywall.SpraywallModel);
+        Assert.Null(spraywall.BoulderGymId);
     }
 
     [Fact]

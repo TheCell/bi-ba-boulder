@@ -2214,6 +2214,54 @@
             }
           }
         }
+      },
+      "post": {
+        "tags": [
+          "Spraywalls"
+        ],
+        "operationId": "createSpraywall",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSpraywallCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSpraywallCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSpraywallCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpraywallDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpraywallDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpraywallDto"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/Spraywalls/{id}": {
@@ -3268,6 +3316,37 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "CreateSpraywallCommand": {
+        "required": [
+          "name",
+          "uvMap",
+          "spraywallModel"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "previewImageUri": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "uvMap": {
+            "type": "string"
+          },
+          "spraywallModel": {
+            "type": "string"
           }
         }
       },
