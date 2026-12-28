@@ -4,6 +4,13 @@
   <div class="form-group form-input" [class.disabled]="saveForm.name().disabled()">
     <input id="name" placeholder="" autocomplete="off" type="text" [formField]="saveForm.name" />
     <label for="name" class="group-label">name</label>
+    <button
+      type="button"
+      class="button name-suggestion-button"
+      [disabled]="saveForm.name().disabled()"
+      (click)="suggestName()">
+      Suggest another name
+    </button>
   </div>
 
   <div class="form-group form-input" [class.disabled]="saveForm.description().disabled()">
