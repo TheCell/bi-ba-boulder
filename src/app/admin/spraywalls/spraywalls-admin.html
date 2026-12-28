@@ -1,0 +1,47 @@
+<header class="page-header">
+  <div>
+    <h1>Spraywalls</h1>
+    <p>Manage spraywall models and their relative file URLs.</p>
+  </div>
+  <button type="button" class="button primary" (click)="openCreateDialog()">Create spraywall</button>
+</header>
+
+<section class="filters" aria-label="Spraywall filters">
+  <div class="form-group form-input">
+    <input id="search" type="search" autocomplete="off" placeholder="" (input)="onSearch($event)" />
+    <label for="search" class="group-label">Name</label>
+  </div>
+</section>
+
+@if (isLoading()) {
+  <p aria-live="polite">Loading spraywalls…</p>
+} @else if (filteredSpraywalls().length === 0) {
+  <p class="empty-state">No spraywalls match the current filters.</p>
+} @else {
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Gym</th>
+          <th scope="col">Archived</th>
+          <th scope="col"><span class="visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (spraywall of filteredSpraywalls(); track spraywall.id) {
+          <tr>
+            <td>{{ spraywall.name }}</td>
+            <td>{{ spraywall.isPartOfGym ? 'Yes' : 'No' }}</td>
+            <td>{{ spraywall.isArchived ? 'Yes' : 'No' }}</td>
+            <td class="actions">
+              <a class="button" [routerLink]="['/spraywall', spraywall.id]">Open</a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+
+<app-modal #editorModal (closed)="onEditorClosed($event)"></app-modal>
