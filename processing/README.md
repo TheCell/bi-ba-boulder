@@ -46,6 +46,7 @@
 - Export as glb (binary gltf file)
 - TODO: Scale Model to match real world size
 - for Spraywalls: Add a second UV Map 128x128. See UV Grouping
+- Before final export select all (a) in edit mode and recalculate normals (shift + n)
 
 # UV Grouping
 - Create a second UV Map
