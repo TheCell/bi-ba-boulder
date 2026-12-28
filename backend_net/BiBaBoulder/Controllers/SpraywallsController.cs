@@ -20,6 +20,7 @@ public class SpraywallsController : ControllerBase
     private readonly IQueryHandler<SearchSpraywallProblemsQuery, SpraywallProblemListDto> _searchProblemsQueryHandler;
     private readonly IQueryHandler<GetSpraywallProblemQuery, SpraywallProblemDto> _getSpraywallProblemQueryHandler;
     private readonly IQueryHandler<GetSpraywallQuery, SpraywallDto> _getSpraywallQueryHandler;
+    private readonly ICommandHandler<CreateSpraywallCommand> _createSpraywallCommandHandler;
     private readonly ICommandHandlerWithExtraTransaction<CreateSpraywallProblemCommand> _createProblemCommandHandler;
 
     public SpraywallsController(
@@ -27,12 +28,14 @@ public class SpraywallsController : ControllerBase
         IQueryHandler<SearchSpraywallProblemsQuery, SpraywallProblemListDto> searchProblemsQueryHandler,
         IQueryHandler<GetSpraywallProblemQuery, SpraywallProblemDto> getSpraywallProblemQueryHandler,
         IQueryHandler<GetSpraywallQuery, SpraywallDto> getSpraywallQueryHandler,
+        ICommandHandler<CreateSpraywallCommand> createSpraywallCommandHandler,
         ICommandHandlerWithExtraTransaction<CreateSpraywallProblemCommand> createProblemCommandHandler)
     {
         _getSpraywallsQueryHandler = getSpraywallsQueryHandler;
         _searchProblemsQueryHandler = searchProblemsQueryHandler;
         _getSpraywallProblemQueryHandler = getSpraywallProblemQueryHandler;
         _getSpraywallQueryHandler = getSpraywallQueryHandler;
+        _createSpraywallCommandHandler = createSpraywallCommandHandler;
         _createProblemCommandHandler = createProblemCommandHandler;
     }
 
@@ -48,6 +51,14 @@ public class SpraywallsController : ControllerBase
     public async Task<SpraywallDto> GetSpraywall(Guid id)
     {
         return await _getSpraywallQueryHandler.HandleAsync(new GetSpraywallQuery { Id = id });
+    }
+
+    [HttpPost]
+    [Authorize(Roles = $"{AuthorizationRoles.ContentAdmin},{AuthorizationRoles.Admin}")]
+    public async Task<SpraywallDto> CreateSpraywall([FromBody] CreateSpraywallCommand command)
+    {
+        await _createSpraywallCommandHandler.HandleAsync(command);
+        return await _getSpraywallQueryHandler.HandleAsync(new GetSpraywallQuery { Id = command.Id });
     }
 
     [HttpPost("{id}/problems")]

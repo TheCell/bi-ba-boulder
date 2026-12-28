@@ -261,7 +261,7 @@ export class BoulderRenderComponent implements OnInit, AfterViewInit {
 
   private resetCameraPosition(): void {
     if (this.initialized && this.currentGltf) {
-      fitCameraToCenteredObject(this.camera, this.currentGltf.scene, 0, this.controls);
+      fitCameraToCenteredObject(this.camera, this.currentGltf.scene, 0.6, this.controls);
       this.cameraControlsService.setOrbitControls(this.controls);
     }
   }

@@ -16,6 +16,8 @@ public static class SpraywallAssertion
         Xunit.Assert.Equal(expected.Description, actual.Description);
         Xunit.Assert.Equal(expected.PreviewImageUri, actual.PreviewImageUri);
         Xunit.Assert.Equal(expected.BoulderGymId.HasValue, actual.IsPartOfGym);
+        Xunit.Assert.Equal(expected.SpraywallModel, actual.SpraywallModel);
+        Xunit.Assert.Equal(expected.UvMap, actual.UvMap);
     }
 
     public static void Assert(CreateSpraywallProblemCommand expected, SpraywallProblem actual)

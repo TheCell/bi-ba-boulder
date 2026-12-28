@@ -1,0 +1,51 @@
+<h2>Create spraywall</h2>
+
+<div class="form-group form-input" [class.disabled]="spraywallForm.name().disabled()">
+  <input id="name" type="text" autocomplete="off" placeholder="" [formField]="spraywallForm.name" />
+  <label for="name" class="group-label">Name</label>
+</div>
+
+<div class="form-group form-input" [class.disabled]="spraywallForm.description().disabled()">
+  <textarea id="description" rows="3" [formField]="spraywallForm.description"></textarea>
+  <label for="description" class="group-label">Description</label>
+</div>
+
+<div class="form-group form-input" [class.disabled]="spraywallForm.previewImageUri().disabled()">
+  <input
+    id="preview-image-uri"
+    type="text"
+    autocomplete="off"
+    placeholder="spraywalls/example/preview.jpg"
+    [formField]="spraywallForm.previewImageUri" />
+  <label for="preview-image-uri" class="group-label">Preview image relative URL</label>
+</div>
+
+<div class="form-group form-input" [class.disabled]="spraywallForm.uvMap().disabled()">
+  <input
+    id="uv-map"
+    type="text"
+    autocomplete="off"
+    placeholder="spraywalls/example/uv-map.png"
+    [formField]="spraywallForm.uvMap" />
+  <label for="uv-map" class="group-label">UV map relative URL</label>
+</div>
+
+<div class="form-group form-input" [class.disabled]="spraywallForm.spraywallModel().disabled()">
+  <input
+    id="spraywall-model"
+    type="text"
+    autocomplete="off"
+    placeholder="spraywalls/example/model.json"
+    [formField]="spraywallForm.spraywallModel" />
+  <label for="spraywall-model" class="group-label">Spraywall model relative URL</label>
+</div>
+
+<div class="form-group form-action">
+  <button
+    type="button"
+    class="button primary"
+    (click)="onSubmit()"
+    [disabled]="isLoading() || spraywallForm().disabled() || spraywallForm().invalid()">
+    {{ isLoading() ? 'Saving…' : 'Create spraywall' }}
+  </button>
+</div>

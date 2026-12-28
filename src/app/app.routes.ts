@@ -26,6 +26,7 @@ import { OutdoorAreasAdmin } from './admin/outdoor-areas/outdoor-areas-admin';
 import { SectorsAdmin } from './admin/sectors/sectors-admin';
 import { BlocsAdmin } from './admin/blocs/blocs-admin';
 import { spraywallResolver } from './core/resolvers/spraywall.resolver';
+import { SpraywallsAdmin } from './admin/spraywalls/spraywalls-admin';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
@@ -139,6 +140,11 @@ export const routes: Routes = [
     path: 'admin/boulder-gyms',
     canActivate: [contentAdminGuard],
     component: BoulderGymsAdmin
+  },
+  {
+    path: 'admin/spraywalls',
+    canActivate: [contentAdminGuard],
+    component: SpraywallsAdmin
   },
   {
     path: 'admin/outdoor-areas',
