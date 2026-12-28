@@ -26,6 +26,57 @@ interface ISpraywallForm {
   version?: number;
 }
 
+const nameAdjectives: readonly string[] = [
+  'balanced',
+  'burly',
+  'crimpy',
+  'crunchy',
+  'delicate',
+  'dynamic',
+  'flowy',
+  'juggy',
+  'pinchy',
+  'powerful',
+  'pumpy',
+  'reachy',
+  'slabby',
+  'slippery',
+  'slopey',
+  'spicy',
+  'steep',
+  'squeezy',
+  'technical',
+  'tensiony',
+  'tricky',
+  'wobbly',
+  'wild'
+];
+
+const nameNouns: readonly string[] = [
+  'crimp',
+  'crux',
+  'dropknee',
+  'dyno',
+  'flag',
+  'gaston',
+  'heelhook',
+  'jug',
+  'ledge',
+  'lockoff',
+  'mantle',
+  'pinch',
+  'pocket',
+  'roof',
+  'sidepull',
+  'slab',
+  'sloper',
+  'smear',
+  'toehook',
+  'traverse',
+  'undercling',
+  'volume'
+];
+
 @Component({
   selector: 'app-spraywall-save-dialog',
   imports: [CommonModule, FormsModule, ReactiveFormsModule, Icon, FormField],
@@ -78,7 +129,7 @@ export class SpraywallSaveDialog implements IModal {
     this.spraywallId = data.spraywallId;
     this.problemId = data.existingId ?? '';
     this.saveModel.set({
-      name: data.name,
+      name: data.name || (this.problemId ? '' : this.generateSuggestedName()),
       description: data.description ?? '',
       fontGrade: data.fontGrade?.toString() ?? '',
       isCircuit: data.isCircuit ?? false,
@@ -87,6 +138,13 @@ export class SpraywallSaveDialog implements IModal {
       isWip: data.isWip ?? false,
       version: data.version
     });
+  }
+
+  public suggestName(): void {
+    this.saveModel.update((current: ISpraywallForm) => ({
+      ...current,
+      name: this.generateSuggestedName()
+    }));
   }
 
   public onSubmit(): void {
@@ -152,5 +210,26 @@ export class SpraywallSaveDialog implements IModal {
 
   public isNameMissing(): boolean {
     return !this.saveModel().name.trim();
+  }
+
+  private generateSuggestedName(): string {
+    const words: string[] = [this.pickRandomWord(nameAdjectives)];
+    if (Math.random() < 0.5) {
+      let secondAdjective: string = this.pickRandomWord(nameAdjectives);
+      while (secondAdjective === words[0]) {
+        secondAdjective = this.pickRandomWord(nameAdjectives);
+      }
+      words.push(secondAdjective);
+    }
+    words.push(this.pickRandomWord(nameNouns));
+    return words.join('-');
+  }
+
+  private pickRandomWord(words: readonly string[]): string {
+    const word: string | undefined = words[Math.floor(Math.random() * words.length)];
+    if (word === undefined) {
+      throw new Error('Cannot pick a word from an empty list');
+    }
+    return word;
   }
 }
