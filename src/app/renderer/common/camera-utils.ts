@@ -62,10 +62,9 @@ export function fitCameraToCenteredObject(
   let center = new THREE.Vector3();
   center = boundingBox.getCenter(center);
 
-  camera.position.set(center.x, center.y, cameraZ);
+  camera.position.set(center.x, center.y, center.z + cameraZ);
 
-  const minZ = boundingBox.min.z;
-  const cameraToFarEdge = minZ < 0 ? -minZ + cameraZ : cameraZ - minZ;
+  const cameraToFarEdge = camera.position.z - boundingBox.min.z;
 
   camera.far = cameraToFarEdge * 3;
   camera.updateProjectionMatrix();

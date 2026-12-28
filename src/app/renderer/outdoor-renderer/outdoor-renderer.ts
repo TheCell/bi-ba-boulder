@@ -627,7 +627,7 @@ export class OutdoorRenderer implements AfterViewInit {
       });
 
       const model = mainMesh ?? lod.children[0];
-      fitCameraToCenteredObject(this.camera, model, 0, this.controls);
+      fitCameraToCenteredObject(this.camera, model, 0.8, this.controls);
 
       this.cameraControlsService.setOrbitControls(this.controls);
     }
