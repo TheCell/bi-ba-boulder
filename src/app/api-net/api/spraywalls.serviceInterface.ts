@@ -11,6 +11,7 @@ import { HttpHeaders }                                       from '@angular/comm
 
 import { Observable }                                        from 'rxjs';
 
+import { CreateSpraywallCommand } from '../model/models';
 import { CreateSpraywallProblemCommand } from '../model/models';
 import { SearchProblemsRequest } from '../model/models';
 import { SpraywallDto } from '../model/models';
@@ -25,6 +26,13 @@ import { Configuration }                                     from '../configurat
 export interface SpraywallsServiceInterface {
     defaultHeaders: HttpHeaders;
     configuration: Configuration;
+
+    /**
+     * 
+     * 
+     * @param createSpraywallCommand 
+     */
+    createSpraywall(createSpraywallCommand: CreateSpraywallCommand, extraHttpRequestParams?: any): Observable<SpraywallDto>;
 
     /**
      * 

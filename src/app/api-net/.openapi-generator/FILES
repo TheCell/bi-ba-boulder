@@ -50,6 +50,7 @@ model/createBoulderLogCommand.ts
 model/createLineCommand.ts
 model/createOutdoorAreaCommand.ts
 model/createSectorCommand.ts
+model/createSpraywallCommand.ts
 model/createSpraywallProblemCommand.ts
 model/createUriAliasCommand.ts
 model/createUserSectorAccessCommand.ts

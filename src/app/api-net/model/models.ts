@@ -9,6 +9,7 @@ export * from './createBoulderLogCommand';
 export * from './createLineCommand';
 export * from './createOutdoorAreaCommand';
 export * from './createSectorCommand';
+export * from './createSpraywallCommand';
 export * from './createSpraywallProblemCommand';
 export * from './createUriAliasCommand';
 export * from './createUserSectorAccessCommand';
